@@ -6,7 +6,7 @@
 /*   By: ltalpain <ltalpain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 17:14:47 by ltalpain          #+#    #+#             */
-/*   Updated: 2026/12/01 12:13:04 by ltalpain         ###   ########.fr       */
+/*   Updated: 2026/12/01 12:23:46 by ltalpain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,14 +14,13 @@
 #include <stdarg.h>
 #include <stdio.h>
 
-
-void    ft_writechar(char   c, int  *cnt)
+void ft_writechar(char c, int *cnt)
 {
     (*cnt)++;
-    write (1, &c, 1);
+    write(1, &c, 1);
 }
 
-void    ft_intrecursive(long int n, int *cnt)
+void ft_intrecursive(long int n, int *cnt)
 {
     if (n >= 1)
     {
@@ -31,10 +30,10 @@ void    ft_intrecursive(long int n, int *cnt)
     }
 }
 
-void    ft_writeconststring(const char   *s, int    *cnt)
+void ft_writeconststring(const char *s, int *cnt)
 {
     int i;
-    char    *str;
+    char *str;
 
     i = 0;
     str = (char *)s;
@@ -45,10 +44,10 @@ void    ft_writeconststring(const char   *s, int    *cnt)
     }
 }
 
-void    ft_writestring(char   *s, int *cnt)
+void ft_writestring(char *s, int *cnt)
 {
     int i;
-    char    *str;
+    char *str;
 
     i = 0;
     str = (char *)s;
@@ -59,11 +58,11 @@ void    ft_writestring(char   *s, int *cnt)
     }
 }
 
-void    ft_writeint(int n, int  *cnt)
+void ft_writeint(int n, int *cnt)
 {
-    long int    nbr;
+    long int nbr;
 
-    nbr = (long int) n;
+    nbr = (long int)n;
     if (nbr < 0)
     {
         ft_writechar('-', cnt);
@@ -74,8 +73,7 @@ void    ft_writeint(int n, int  *cnt)
     ft_intrecursive(nbr, cnt);
 }
 
-
-void    ft_uintrecursive(unsigned int n, int *cnt)
+void ft_uintrecursive(unsigned int n, int *cnt)
 {
     if (n >= 1)
     {
@@ -85,8 +83,7 @@ void    ft_uintrecursive(unsigned int n, int *cnt)
     }
 }
 
-
-void    ft_writeuint(unsigned int   n, int *cnt)
+void ft_writeuint(unsigned int n, int *cnt)
 {
     if (n == 0)
     {
@@ -97,7 +94,6 @@ void    ft_writeuint(unsigned int   n, int *cnt)
         ft_uintrecursive(n, cnt);
     }
 }
-
 
 int ft_argcounter(const char *format)
 {
@@ -114,7 +110,7 @@ int ft_argcounter(const char *format)
     }
     return (cnt);
 }
-char    ft_findtype(const char *format, int index, int nbarg, int *pcnt)
+char ft_findtype(const char *format, int index, int nbarg, int *pcnt)
 {
     int cnt;
     int i;
@@ -130,7 +126,7 @@ char    ft_findtype(const char *format, int index, int nbarg, int *pcnt)
             cnt++;
             i++;
             while (format[i] && format[i] == ' ')
-                    i++;
+                i++;
             if (index == cnt - 1)
             {
                 if (format[i] == '\0')
@@ -146,7 +142,7 @@ char    ft_findtype(const char *format, int index, int nbarg, int *pcnt)
     return (-1);
 }
 
-void    ft_printend(const char *text, int nbarg, int *cnt)
+void ft_printend(const char *text, int nbarg, int *cnt)
 {
     int i;
 
@@ -158,7 +154,7 @@ void    ft_printend(const char *text, int nbarg, int *cnt)
             nbarg--;
             i++;
             while (text[i] && text[i] == ' ')
-                    i++;
+                i++;
             i++;
         }
         if (nbarg == 0)
@@ -173,7 +169,7 @@ int ft_printf(const char *format, ...)
 {
     va_list ap;
     int nbarg;
-    char    ftype;
+    char ftype;
     int i;
     int cnt;
 
@@ -210,11 +206,10 @@ int ft_printf(const char *format, ...)
     return (cnt);
 }
 
-
 int main(void)
 {
-    printf ("je suis%%%%%%%%s %d c%dook ", 42, 54);
-    // int i = ft_printf("je sui%%%%%%%%s %u c%cook%% ", -1, 'o');
-    // ft_printf("\n%d", i);
+    // printf("je suis%%%%%%%%s %d c%dook ", 42, 54);
+    int i = ft_printf("je sui%%%%%%%%s %u c%cook%% ", -1, 'o');
+    ft_printf("\n%d", i);
     return 0;
 }
