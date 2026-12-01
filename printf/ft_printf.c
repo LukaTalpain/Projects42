@@ -3,16 +3,23 @@
 /*                                                        :::      ::::::::   */
 /*   ft_printf.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ltalpain <ltalpain@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: ltalpain <ltalpain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 17:14:47 by ltalpain          #+#    #+#             */
-/*   Updated: 2026/12/01 10:54:41 by ltalpain         ###   ########lyon.fr   */
+/*   Updated: 2026/12/01 11:31:58 by ltalpain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <unistd.h>
 #include <stdarg.h>
 #include <stdio.h>
+
+
+void    ft_writechar(char   c, int  *cnt)
+{
+    (*cnt)++;
+    write (1, &c, 1);
+}
 
 void    ft_intrecursive(long int n, int *cnt)
 {
@@ -50,12 +57,6 @@ void    ft_writestring(char   *s, int *cnt)
         ft_writechar(str[i], cnt);
         i++;
     }
-}
-
-void    ft_writechar(char   c, int  *cnt)
-{
-    *cnt++;
-    write (1, &c, 1);
 }
 
 void    ft_writeint(int n, int  *cnt)
@@ -186,31 +187,32 @@ int ft_printf(const char *format, ...)
         va_start(ap, format);
         while (i < nbarg)
         {
-            ftype = ft_findtype(format, i, nbarg, cnt);
+            ftype = ft_findtype(format, i, nbarg, &cnt);
             // ft_writechar(ftype);
             if (ftype == 'i' || ftype == 'd')
-                ft_writeint(va_arg(ap, int));
+                ft_writeint(va_arg(ap, int), &cnt);
             else if (ftype == 'u')
-                ft_writeuint(va_arg(ap, unsigned int));
+                ft_writeuint(va_arg(ap, unsigned int), &cnt);
             else if (ftype == 'c')
-                ft_writechar(va_arg(ap, int));
+                ft_writechar(va_arg(ap, int), &cnt);
             else if (ftype == 's')
-                ft_writestring(va_arg(ap, char *));
+                ft_writestring(va_arg(ap, char *), &cnt);
             if (i == nbarg - 1)
             {
-                ft_printend(format, nbarg);
+                ft_printend(format, nbarg, &cnt);
             }
             i++;
         }
         va_end(ap);
     }
-    return (2);
+    return (cnt);
 }
 
 
 int main(void)
 {
     // printf ("je suis %        i c%dook ", 42, 54);
-    ft_printf("je suis %u c%cook ", -1, 'o');
+    int i = ft_printf("je suis %u c%cook ", -1, 'o');
+    ft_printf("\n%d", i);
     return 0;
 }
