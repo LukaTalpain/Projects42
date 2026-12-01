@@ -6,7 +6,7 @@
 /*   By: ltalpain <ltalpain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 17:14:47 by ltalpain          #+#    #+#             */
-/*   Updated: 2026/12/01 11:31:58 by ltalpain         ###   ########.fr       */
+/*   Updated: 2026/12/01 12:13:04 by ltalpain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -197,6 +197,8 @@ int ft_printf(const char *format, ...)
                 ft_writechar(va_arg(ap, int), &cnt);
             else if (ftype == 's')
                 ft_writestring(va_arg(ap, char *), &cnt);
+            else if (ftype == '%')
+                ft_writechar('%', &cnt);
             if (i == nbarg - 1)
             {
                 ft_printend(format, nbarg, &cnt);
@@ -211,8 +213,8 @@ int ft_printf(const char *format, ...)
 
 int main(void)
 {
-    // printf ("je suis %        i c%dook ", 42, 54);
-    int i = ft_printf("je suis %u c%cook ", -1, 'o');
-    ft_printf("\n%d", i);
+    printf ("je suis%%%%%%%%s %d c%dook ", 42, 54);
+    // int i = ft_printf("je sui%%%%%%%%s %u c%cook%% ", -1, 'o');
+    // ft_printf("\n%d", i);
     return 0;
 }
