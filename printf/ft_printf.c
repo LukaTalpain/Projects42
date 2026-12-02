@@ -6,13 +6,17 @@
 /*   By: ltalpain <ltalpain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 17:14:47 by ltalpain          #+#    #+#             */
-/*   Updated: 2026/12/01 12:23:46 by ltalpain         ###   ########.fr       */
+/*   Updated: 2026/12/02 12:43:37 by ltalpain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <unistd.h>
 #include <stdarg.h>
 #include <stdio.h>
+
+#define HEXA_CHAR "0123456789abcdef"
+#define DECI_CHAR "0123456789"
+
 
 void ft_writechar(char c, int *cnt)
 {
@@ -105,8 +109,12 @@ int ft_argcounter(const char *format)
     while (format[i])
     {
         if (format[i] == '%')
+        {
             cnt++;
-        i++;
+            i++;
+        }
+        if (format[i])
+            i++;
     }
     return (cnt);
 }
@@ -125,8 +133,6 @@ char ft_findtype(const char *format, int index, int nbarg, int *pcnt)
         {
             cnt++;
             i++;
-            while (format[i] && format[i] == ' ')
-                i++;
             if (index == cnt - 1)
             {
                 if (format[i] == '\0')
@@ -135,9 +141,13 @@ char ft_findtype(const char *format, int index, int nbarg, int *pcnt)
             }
             i++;
         }
-        if (cnt == index)
+        else if (cnt == index)
+        {
             ft_writechar(format[i], pcnt);
-        i++;
+            i++;
+        }
+        else
+            i++;
     }
     return (-1);
 }
@@ -153,15 +163,47 @@ void ft_printend(const char *text, int nbarg, int *cnt)
         {
             nbarg--;
             i++;
-            while (text[i] && text[i] == ' ')
+            if (text[i])
                 i++;
-            i++;
         }
-        if (nbarg == 0)
+        else if (nbarg == 0 && text[i])
         {
             ft_writechar(text[i], cnt);
+            i++;
         }
-        i++;
+        else if (text[i])
+            i++;
+    }
+}
+
+void    ft_converter(unsigned int n, int maj, int *cnt)
+{
+    char    temp;
+
+    temp = HEXA_CHAR[n];
+    if (temp >= 'a' && temp <= 'z')
+    {
+        if (maj == 1)
+            ft_writechar(temp - 32, cnt);
+        else 
+            ft_writechar(temp, cnt);
+    }
+    else
+    {
+        
+    }
+}
+
+void    ft_writehexa(unsigned int n, int maj, int *cnt)
+{
+    if (n > 16)
+    {
+        ft_converter(n / 16, maj, cnt);
+        ft_writehexa(n % 16, maj, cnt);
+    }
+    else
+    {
+        ft_converter(n, maj, cnt);
     }
 }
 
@@ -195,6 +237,10 @@ int ft_printf(const char *format, ...)
                 ft_writestring(va_arg(ap, char *), &cnt);
             else if (ftype == '%')
                 ft_writechar('%', &cnt);
+            else if (ftype == 'x')
+                ft_writehexa(va_arg(ap, unsigned int), 0, &cnt);
+            else if (ftype == 'X')
+                ft_writehexa(va_arg(ap, unsigned int), 1, &cnt);
             if (i == nbarg - 1)
             {
                 ft_printend(format, nbarg, &cnt);
@@ -206,10 +252,3 @@ int ft_printf(const char *format, ...)
     return (cnt);
 }
 
-int main(void)
-{
-    // printf("je suis%%%%%%%%s %d c%dook ", 42, 54);
-    int i = ft_printf("je sui%%%%%%%%s %u c%cook%% ", -1, 'o');
-    ft_printf("\n%d", i);
-    return 0;
-}
