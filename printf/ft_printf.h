@@ -6,7 +6,7 @@
 /*   By: ltalpain <ltalpain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 14:40:52 by ltalpain          #+#    #+#             */
-/*   Updated: 2026/12/02 15:01:45 by ltalpain         ###   ########.fr       */
+/*   Updated: 2026/12/03 14:29:24 by ltalpain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@
 int		ft_printf(const char *format, ...);
 
 int		ft_argcounter(const char *format);
-char	ft_findtype(const char *format, int index, int nbarg, int *pcnt);
+char	*ft_findtype(const char *format, int index, int nbarg, int *pcnt);
 void	ft_printend(const char *text, int nbarg, int *cnt);
 
 void	ft_writechar(char c, int *cnt);

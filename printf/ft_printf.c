@@ -6,7 +6,7 @@
 /*   By: ltalpain <ltalpain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 17:14:47 by ltalpain          #+#    #+#             */
-/*   Updated: 2026/12/02 15:18:39 by ltalpain         ###   ########.fr       */
+/*   Updated: 2026/12/03 14:58:26 by ltalpain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,7 @@ int ft_printf(const char *format, ...)
 {
     va_list ap;
     int nbarg;
-    char ftype;
+    char *ptype;
     int i;
     int cnt;
 
@@ -59,25 +59,25 @@ int ft_printf(const char *format, ...)
         va_start(ap, format);
         while (i < nbarg)
         {
-            ftype = ft_findtype(format, i, nbarg, &cnt);
-            // ft_writechar(ftype);
-            if (ftype == 'i' || ftype == 'd')
+            ptype = ft_findtype(format, i, nbarg, &cnt);
+            // ft_writechar(ptype);
+            if (ptype[0] == 'i' || ptype[0] == 'd')
                 ft_writeint(va_arg(ap, int), &cnt);
-            else if (ftype == 'u')
+            else if (ptype[0] == 'u')
                 ft_writeuint(va_arg(ap, unsigned int), &cnt);
-            else if (ftype == 'c')
+            else if (ptype[0] == 'c')
                 ft_writechar(va_arg(ap, int), &cnt);
-            else if (ftype == 's')
+            else if (ptype[0] == 's')
             {
                 ft_writestring(va_arg(ap, char *), &cnt);
             }
-            else if (ftype == '%')
+            else if (ptype[0] == '%')
                 ft_writechar('%', &cnt);
-            else if (ftype == 'x')
+            else if (ptype[0] == 'x')
                 ft_writehexa(va_arg(ap, unsigned int), 0, &cnt);
-            else if (ftype == 'X')
+            else if (ptype[0] == 'X')
                 ft_writehexa(va_arg(ap, unsigned int), 1, &cnt);
-            else if (ftype == 'p')
+            else if (ptype[0] == 'p')
                 ft_pointeradress(va_arg(ap, void *), &cnt);
             if (i == nbarg - 1)
             {
@@ -89,4 +89,3 @@ int ft_printf(const char *format, ...)
     }
     return (cnt);
 }
-

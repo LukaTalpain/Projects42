@@ -6,44 +6,46 @@
 /*   By: ltalpain <ltalpain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 14:43:14 by ltalpain          #+#    #+#             */
-/*   Updated: 2026/12/03 13:04:26 by ltalpain         ###   ########.fr       */
+/*   Updated: 2026/12/03 14:58:05 by ltalpain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-char ft_findtype(const char *format, int index, int nbarg, int *pcnt)
+char *ft_findtype(const char *format, int index, int nbarg, int *pcnt)
 {
     int cnt;
     int i;
+    char    *ptr;
 
     i = 0;
     cnt = 0;
+    ptr = (char *) format;
     if (index > nbarg)
-        return (-1);
-    while (format[i])
+        return (NULL);
+    while (ptr[i])
     {
-        if (format[i] == '%')
+        if (ptr[i] == '%')
         {
             cnt++;
             i++;
             if (index == cnt - 1)
             {
-                if (format[i] == '\0')
-                    return (-1);
-                return (format[i]);
+                if (ptr[i] == '\0')
+                    return (NULL);
+                return (ptr + i);
             }
             i++;
         }
         else if (cnt == index)
         {
-            ft_writechar(format[i], pcnt);
+            ft_writechar(ptr[i], pcnt);
             i++;
         }
         else
             i++;
     }
-    return (-1);
+    return (NULL);
 }
 
 int ft_argcounter(const char *format)
